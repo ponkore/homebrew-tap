@@ -2,7 +2,7 @@
 # インストールした syake を tmux の中で動かし、編集、保存、色付け（文法のライブラリ）を確かめる
 set -euo pipefail
 syake=$(command -v syake)
-dir=$(mktemp -d)
+dir=$(mktemp -d /tmp/smoke.XXXXXX) # ソケットのパスの長さに上限があるので、短い場所に作る
 export HOME=$dir/home LANG=en_US.UTF-8 TMUX_TMPDIR=$dir
 [[ $(uname) = Linux ]] && export LANG=C.UTF-8
 # ふだん使っている syake のバックエンドや設定には触らない

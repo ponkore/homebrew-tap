@@ -5,7 +5,7 @@ version=$1
 [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "版の形が違う: $version" >&2; exit 1; }
 cd "$(dirname "$0")/.."
 f=Formula/syake.rb
-new=$(sed -E -e "s|/v[0-9.]+/syake-[0-9.]+-|/v$version/syake-$version-|" -e "s|^  version \"[^\"]*\"|  version \"$version\"|" "$f")
+new=$(sed -E "s|/v[0-9.]+/syake-[0-9.]+-|/v$version/syake-$version-|" "$f")
 for target in aarch64-apple-darwin aarch64-unknown-linux-gnu x86_64-unknown-linux-gnu; do
   name=syake-$version-$target.tar.gz
   sum=$(curl -fsSL "https://github.com/ponkore/syake-editor/releases/download/v$version/$name.sha256" | cut -d' ' -f1)

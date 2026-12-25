@@ -29,7 +29,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          now=$(sed -nE 's/^  version "(.*)"/\1/p' Formula/syake.rb)
+          now=$(sed -nE 's|.*/v([0-9.]+)/syake-.*-apple-darwin.*|\1|p' Formula/syake.rb)
           new=$now
           if [ "$GITHUB_EVENT_NAME" = schedule ] || [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
             new=$(gh release view -R ponkore/syake-editor --json tagName --jq '.tagName | ltrimstr("v")')
@@ -51,19 +51,14 @@ jobs:
       HOMEBREW_NO_AUTO_UPDATE: 1
       HOMEBREW_NO_ANALYTICS: 1
     steps:
+      # このリポジトリも取り出し、ponkore/tap として使えるようにする
       - uses: Homebrew/actions/setup-homebrew@main
-      - uses: actions/checkout@v5
-        with:
-          persist-credentials: false
       - run: scripts/update.sh "$VERSION"
         env:
           VERSION: ${{ needs.check.outputs.version }}
       - name: install
         run: |
           brew --version
-          mkdir -p "$(brew --repository)/Library/Taps/ponkore"
-          rm -rf "$(brew --repository ponkore/tap)"
-          cp -R . "$(brew --repository ponkore/tap)"
           brew install ponkore/tap/syake
           brew test ponkore/tap/syake
           brew style ponkore/tap/syake

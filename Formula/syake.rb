@@ -2,7 +2,6 @@ class Syake < Formula
   desc "Lightweight Emacs-style text editor for the terminal"
   homepage "https://github.com/ponkore/syake-editor"
   url "https://github.com/ponkore/syake-editor/releases/download/v0.4.0/syake-0.4.0-aarch64-apple-darwin.tar.gz"
-  version "0.4.0"
   sha256 "5542700588afa837700b29259886bea6cea1d96e8b744a34ea5f7d61bf21cfcb" # aarch64-apple-darwin
   license "MIT"
 
