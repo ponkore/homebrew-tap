@@ -33,8 +33,9 @@ class Syake < Formula
 
   def caveats
     <<~EOS
-      更新した後は、保存してから syake kill-all で古いバックエンドを止めてください。
-      同梱の拡張、テーマ、設定の見本は、次の場所にあります:
+      After upgrading, save your work and stop the old backends:
+        syake kill-all
+      Bundled extensions, themes and a sample config are in:
         #{opt_libexec}
     EOS
   end
