@@ -1,8 +1,8 @@
 class Syake < Formula
   desc "Lightweight Emacs-style text editor for the terminal"
   homepage "https://github.com/ponkore/syake-editor"
-  url "https://github.com/ponkore/syake-editor/releases/download/v0.5.0/syake-0.5.0-aarch64-apple-darwin.tar.gz"
-  sha256 "72106a744bc6560d089858e3e6d134c817409dcdff7ffabc982bee1d367c2eb9" # aarch64-apple-darwin
+  url "https://github.com/ponkore/syake-editor/releases/download/v0.6.0/syake-0.6.0-aarch64-apple-darwin.tar.gz"
+  sha256 "16213c636513381500104142942671cabe97bea40347768270487a07f71bb8c3" # aarch64-apple-darwin
   license "MIT"
 
   livecheck do
@@ -16,12 +16,12 @@ class Syake < Formula
 
   on_linux do
     on_arm do
-      url "https://github.com/ponkore/syake-editor/releases/download/v0.5.0/syake-0.5.0-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "8beb281b2120a028aeb04a70f1ab4e1702ac995f1d464c2bf08b6e02c0604cee" # aarch64-unknown-linux-gnu
+      url "https://github.com/ponkore/syake-editor/releases/download/v0.6.0/syake-0.6.0-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "627d4866e49180dae2d4ce0c3ca038cec779aa168e27f0396a2476c63fcfe97e" # aarch64-unknown-linux-gnu
     end
     on_intel do
-      url "https://github.com/ponkore/syake-editor/releases/download/v0.5.0/syake-0.5.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "c5624451cbb85b7e29d9ef80386c3f349031aeb09dbdbb26886a343b414d0f5c" # x86_64-unknown-linux-gnu
+      url "https://github.com/ponkore/syake-editor/releases/download/v0.6.0/syake-0.6.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "306fefa5455703d49246bd3e110fdc173efd95c8c07ffc396155883d6756acb8" # x86_64-unknown-linux-gnu
     end
   end
 
